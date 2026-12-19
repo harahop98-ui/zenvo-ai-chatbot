@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#000"/>
+  <circle cx="256" cy="232" r="168" fill="none" stroke="#fff" stroke-width="13"/>
+  <circle cx="256" cy="232" r="146" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+  <g transform="translate(0,-22)">
+    <path d="M186 64 L212 100 L256 56 L300 100 L326 64 L318 120 L194 120 Z" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="186" cy="60" r="8" fill="#fff"/><circle cx="256" cy="50" r="9" fill="#fff"/><circle cx="326" cy="60" r="8" fill="#fff"/>
+  </g>
+  <path d="M280 128 L200 254 L248 254 L224 340 L312 206 L262 206 Z" fill="#fff"/>
+  <text x="256" y="474" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="54" letter-spacing="5" fill="#fff">HARSH OP</text>
+</svg>
