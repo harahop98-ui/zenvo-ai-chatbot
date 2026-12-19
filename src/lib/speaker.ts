@@ -72,7 +72,10 @@ export class SentenceSplitter {
   }
 }
 
+let silentUrl: string | null = null
+
 function silentWavUrl(): string {
+  if (silentUrl) return silentUrl
   const rate = 8000
   const samples = 800
   const buf = new ArrayBuffer(44 + samples * 2)
@@ -82,11 +85,13 @@ function silentWavUrl(): string {
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
   v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true)
   w(36, 'data'); v.setUint32(40, samples * 2, true)
-  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
+  silentUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
+  return silentUrl
 }
 
+export const getSilentUrl = () => silentWavUrl()
+
 let sharedAudio: HTMLAudioElement | null = null
-let silentUrl: string | null = null
 
 function getAudio(): HTMLAudioElement {
   if (!sharedAudio) {
@@ -101,9 +106,8 @@ function getAudio(): HTMLAudioElement {
 export function unlockAudio() {
   try {
     const a = getAudio()
-    if (!silentUrl) silentUrl = silentWavUrl()
     if (a.paused) {
-      a.src = silentUrl
+      a.src = silentWavUrl()
       a.play().catch(() => {})
     }
   } catch {}
